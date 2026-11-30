@@ -19,7 +19,11 @@ concurrency:
 jobs:
   deploy:
     name: Build and deploy
-    runs-on: ubuntu-latest
+    # Self-hosted runner requirements: Git + Bash, an up-to-date actions runner
+    # with Node 24 action support, and outbound access to github.com and
+    # api.github.com. Only pushes to main and manual dispatches run here, never
+    # pull requests.
+    runs-on: self-hosted
     timeout-minutes: 10
     environment:
       name: github-pages
@@ -32,17 +36,15 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: Verify site files
+      - name: Verify and assemble site
+        shell: bash
         run: |
           set -euo pipefail
           test -f index.html
           test -f assets/styles.css
           test -f assets/main.js
           grep -q "<title>Privacy Policy" index.html
-
-      - name: Assemble site
-        run: |
-          set -euo pipefail
+          rm -rf _site
           mkdir -p _site
           cp index.html robots.txt sitemap.xml _site/
           cp -R assets _site/

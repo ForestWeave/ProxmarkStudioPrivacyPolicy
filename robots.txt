@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://forestweave.github.io/ProxmarkStudioPrivacyPolicy/sitemap.xml

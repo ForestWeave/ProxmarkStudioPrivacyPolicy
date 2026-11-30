@@ -1,8 +1,7 @@
 # Proxmark Studio — Privacy Policy
 
 The privacy policy for the **Proxmark Studio** mobile app, published as a static
-site on GitHub Pages and deployed automatically by GitHub Actions on a
-self-hosted runner.
+site on GitHub Pages and deployed automatically by GitHub Actions.
 
 **Live page:** https://forestweave.github.io/ProxmarkStudioPrivacyPolicy/
 
@@ -53,20 +52,6 @@ configured for this repository, but on a fresh copy either:
   ```powershell
   gh api -X POST repos/OWNER/REPO/pages -f build_type=workflow
   ```
-
-## Runner
-
-The workflow uses `runs-on: self-hosted`, so a self-hosted runner must be
-registered with the repository or the `ForestWeave` organization and be online.
-Deployments stay queued until one is available. The runner needs:
-
-- Git and Bash — used by the checkout, the Pages actions, and the assembly step;
-- an up-to-date actions runner that supports Node 24-based actions;
-- outbound HTTPS access to `github.com`, `api.github.com`, and the Pages
-  deployment endpoints.
-
-The workflow runs only on pushes to `main` and manual dispatches, never on pull
-requests, so pull requests from forks cannot execute code on the runner.
 
 ## Custom domain
 
